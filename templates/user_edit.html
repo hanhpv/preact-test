@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit User | Preact + Server HTML PoC</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header class="site-shell">
+      <div class="shell-inner">
+        <a class="brand" href="/">Server HTML + Preact</a>
+        <nav class="nav">
+          <a href="/">Home</a>
+          <a href="/users">Users</a>
+          <a href="/users/1/edit" aria-current="page">Edit Example</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <!-- APP_ROOT -->
+    </main>
+
+    <footer class="site-shell site-footer">
+      <div class="shell-inner">
+        <p>Edit form rendered by Preact inside a server-owned page frame.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/assets/userEdit.js"></script>
+  </body>
+</html>
