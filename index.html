@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preact + Server HTML PoC</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="site-shell">
+      <div class="shell-inner">
+        <a class="brand" href="/">Server HTML + Preact</a>
+        <nav class="nav">
+          <a href="/">Home</a>
+          <a href="/users.html">Users</a>
+          <a href="/user_edit.html?userId=1">Edit Example</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div id="app" data-api-base="https://jsonplaceholder.typicode.com"></div>
+    </main>
+
+    <footer class="site-shell site-footer">
+      <div class="shell-inner">
+        <p>Development shell served by Vite with HMR enabled.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/home.jsx"></script>
+  </body>
+</html>

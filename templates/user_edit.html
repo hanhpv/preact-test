@@ -3,8 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Edit User | Preact + Server HTML PoC</title>
+    <title>User Edit | Backend Template Example</title>
+
+    <!-- Development -->
+    <!-- <script type="module" src="http://127.0.0.1:5173/@vite/client"></script> -->
+    <!-- <script type="module" src="http://127.0.0.1:5173/src/pages/user-edit.jsx"></script> -->
+
+    <!-- Production -->
     <link rel="stylesheet" href="/assets/styles.css" />
+    <script type="module" src="/assets/userEdit.js"></script>
   </head>
   <body>
     <header class="site-shell">
@@ -19,15 +26,17 @@
     </header>
 
     <main class="page-shell">
-      <!-- APP_ROOT -->
+      <div
+        id="app"
+        data-api-base="https://jsonplaceholder.typicode.com"
+        data-user-id="{{ user.id }}"
+      ></div>
     </main>
 
     <footer class="site-shell site-footer">
       <div class="shell-inner">
-        <p>Edit form rendered by Preact inside a server-owned page frame.</p>
+        <p>Set the real user id and API base in your backend template before returning the page.</p>
       </div>
     </footer>
-
-    <script type="module" src="/assets/userEdit.js"></script>
   </body>
 </html>

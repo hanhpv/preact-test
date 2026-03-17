@@ -1,5 +1,6 @@
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
+import { getAppElement, getPageContext } from "../shared/page-context.js";
 
 function Field({ label, value, type = "text" }) {
   return (
@@ -13,15 +14,14 @@ function Field({ label, value, type = "text" }) {
 function UserEditPage({ userId }) {
   const [user, setUser] = useState(null);
   const [status, setStatus] = useState("loading");
+  const { apiBase } = getPageContext();
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadUser() {
       try {
-        const response = await fetch(
-          `https://jsonplaceholder.typicode.com/users/${userId}`
-        );
+        const response = await fetch(`${apiBase}/users/${userId}`);
         const data = await response.json();
 
         if (!cancelled) {
@@ -42,7 +42,7 @@ function UserEditPage({ userId }) {
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [apiBase, userId]);
 
   if (status === "loading") {
     return (
@@ -67,7 +67,7 @@ function UserEditPage({ userId }) {
           <p class="eyebrow">User edit</p>
           <h1>Edit form mounted into a server-rendered page</h1>
         </div>
-        <a class="button-link secondary" href="/users">
+        <a class="button-link secondary" href="/users.html">
           Back to users
         </a>
       </div>
@@ -91,8 +91,8 @@ function UserEditPage({ userId }) {
   );
 }
 
-const app = document.querySelector("#app");
-const userId = app?.dataset.userId || "1";
+const app = getAppElement();
+const { userId } = getPageContext();
 
 if (app) {
   render(<UserEditPage userId={userId} />, app);

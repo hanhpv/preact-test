@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit User | Preact + Server HTML PoC</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="site-shell">
+      <div class="shell-inner">
+        <a class="brand" href="/">Server HTML + Preact</a>
+        <nav class="nav">
+          <a href="/">Home</a>
+          <a href="/users.html">Users</a>
+          <a href="/user_edit.html?userId=1" aria-current="page">Edit Example</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div id="app" data-api-base="https://jsonplaceholder.typicode.com" data-user-id="1"></div>
+    </main>
+
+    <footer class="site-shell site-footer">
+      <div class="shell-inner">
+        <p>For backend integration, this same mount node would be rendered by your template engine.</p>
+      </div>
+    </footer>
+
+    <script type="module">
+      const params = new URLSearchParams(window.location.search);
+      const app = document.querySelector("#app");
+      const userId = params.get("userId");
+
+      if (app && userId) {
+        app.dataset.userId = userId;
+      }
+    </script>
+    <script type="module" src="/src/pages/user-edit.jsx"></script>
+  </body>
+</html>

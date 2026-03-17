@@ -3,8 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Users | Preact + Server HTML PoC</title>
+    <title>Users | Backend Template Example</title>
+
+    <!-- Development -->
+    <!-- <script type="module" src="http://127.0.0.1:5173/@vite/client"></script> -->
+    <!-- <script type="module" src="http://127.0.0.1:5173/src/pages/users.jsx"></script> -->
+
+    <!-- Production -->
     <link rel="stylesheet" href="/assets/styles.css" />
+    <script type="module" src="/assets/users.js"></script>
   </head>
   <body>
     <header class="site-shell">
@@ -19,15 +26,13 @@
     </header>
 
     <main class="page-shell">
-      <!-- APP_ROOT -->
+      <div id="app" data-api-base="https://jsonplaceholder.typicode.com"></div>
     </main>
 
     <footer class="site-shell site-footer">
       <div class="shell-inner">
-        <p>Users page shell rendered by the server template.</p>
+        <p>Your backend should render this shell and let Preact own only the mount node.</p>
       </div>
     </footer>
-
-    <script type="module" src="/assets/users.js"></script>
   </body>
 </html>

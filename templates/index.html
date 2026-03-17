@@ -3,8 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Preact + Server HTML PoC</title>
+    <title>Home | Backend Template Example</title>
+
+    <!-- Development -->
+    <!-- <script type="module" src="http://127.0.0.1:5173/@vite/client"></script> -->
+    <!-- <script type="module" src="http://127.0.0.1:5173/src/pages/home.jsx"></script> -->
+
+    <!-- Production -->
     <link rel="stylesheet" href="/assets/styles.css" />
+    <script type="module" src="/assets/home.js"></script>
   </head>
   <body>
     <header class="site-shell">
@@ -19,15 +26,13 @@
     </header>
 
     <main class="page-shell">
-      <!-- APP_ROOT -->
+      <div id="app" data-api-base="https://jsonplaceholder.typicode.com"></div>
     </main>
 
     <footer class="site-shell site-footer">
       <div class="shell-inner">
-        <p>HTML shell owned by the server. Page content mounted by Preact.</p>
+        <p>Replace these asset tags with your backend's environment switch.</p>
       </div>
     </footer>
-
-    <script type="module" src="/assets/home.js"></script>
   </body>
 </html>

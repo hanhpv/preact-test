@@ -1,16 +1,18 @@
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
+import { getAppElement, getPageContext } from "../shared/page-context.js";
 
 function UsersPage() {
   const [users, setUsers] = useState([]);
   const [status, setStatus] = useState("loading");
+  const { apiBase } = getPageContext();
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadUsers() {
       try {
-        const response = await fetch("https://jsonplaceholder.typicode.com/users");
+        const response = await fetch(`${apiBase}/users`);
         const data = await response.json();
 
         if (!cancelled) {
@@ -31,7 +33,7 @@ function UsersPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [apiBase]);
 
   return (
     <section class="panel">
@@ -40,14 +42,14 @@ function UsersPage() {
           <p class="eyebrow">Users</p>
           <h1>Directory loaded from JSONPlaceholder</h1>
         </div>
-        <a class="button-link" href="/users/1/edit">
+        <a class="button-link" href="/user_edit.html?userId=1">
           Open sample edit page
         </a>
       </div>
 
       {status === "loading" && <p class="status">Loading users...</p>}
       {status === "error" && (
-        <p class="status error">Could not load users from JSONPlaceholder.</p>
+        <p class="status error">Could not load users from the configured API.</p>
       )}
 
       {status === "ready" && (
@@ -62,7 +64,7 @@ function UsersPage() {
               <p>{user.company.name}</p>
               <p>{user.address.city}</p>
               <div class="card-actions">
-                <a class="text-link" href={`/users/${user.id}/edit`}>
+                <a class="text-link" href={`/user_edit.html?userId=${user.id}`}>
                   Edit user
                 </a>
               </div>
@@ -74,7 +76,7 @@ function UsersPage() {
   );
 }
 
-const app = document.querySelector("#app");
+const app = getAppElement();
 
 if (app) {
   render(<UsersPage />, app);

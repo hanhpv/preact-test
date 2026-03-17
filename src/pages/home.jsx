@@ -1,6 +1,9 @@
 import { render } from "preact";
+import { getAppElement, getPageContext } from "../shared/page-context.js";
 
 function HomePage() {
+  const { apiBase } = getPageContext();
+
   return (
     <section class="panel hero">
       <p class="eyebrow">Proof of concept</p>
@@ -26,14 +29,21 @@ function HomePage() {
 
         <article class="card">
           <h2>Fake API data</h2>
-          <p>Client components fetch JSONPlaceholder data when a page needs it.</p>
+          <p>Client components fetch data from the API base provided by the page shell.</p>
+        </article>
+
+        <article class="card">
+          <h2>Current API base</h2>
+          <p>
+            <code>{apiBase}</code>
+          </p>
         </article>
       </div>
     </section>
   );
 }
 
-const app = document.querySelector("#app");
+const app = getAppElement();
 
 if (app) {
   render(<HomePage />, app);

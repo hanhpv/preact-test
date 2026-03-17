@@ -4,9 +4,15 @@ import { resolve } from "node:path";
 
 export default defineConfig({
   plugins: [preact()],
+  server: {
+    host: "127.0.0.1",
+    port: 5173,
+    cors: true
+  },
   build: {
     outDir: "dist",
     emptyOutDir: true,
+    manifest: true,
     rollupOptions: {
       input: {
         home: resolve("src/pages/home.jsx"),
